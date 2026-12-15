@@ -37,10 +37,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
-
+      # GitHub ubuntu runner 已预装 Android SDK 与 cmdline-tools，直接用 sdkmanager 装所需组件
       - name: 安装 Android SDK 组件
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          SM=$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager "$SDK"/cmdline-tools/latest/bin/sdkmanager 2>/dev/null | head -1)
+          echo "sdkmanager: $SM"
+          yes | "$SM" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - run: npm ci
       - run: npm run build
