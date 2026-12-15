@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#fdf8f0" />
+    <title>皓盛识字</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <h1>这个字怎么写？</h1>
+        <button id="settings-btn" class="icon-btn" type="button">设置</button>
+      </header>
+
+      <main>
+        <p id="hint" class="hint">点一下按钮，说出你要写的字<br />比如「社会的会怎么写」</p>
+
+        <button id="speak-btn" class="speak-btn" type="button">
+          <svg viewBox="0 0 24 24" class="mic" aria-hidden="true">
+            <path d="M12 15a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v5.5A3.5 3.5 0 0 0 12 15Z" />
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span id="speak-label">点我说字</span>
+        </button>
+
+        <section id="result" class="result" hidden>
+          <div id="pinyin" class="pinyin"></div>
+          <div class="grid-wrap">
+            <div id="grid" class="grid">
+              <svg class="grid-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="0.4" y="0.4" width="99.2" height="99.2" />
+                <line x1="50" y1="0" x2="50" y2="100" class="dash" />
+                <line x1="0" y1="50" x2="100" y2="50" class="dash" />
+                <line x1="0" y1="0" x2="100" y2="100" class="dash" />
+                <line x1="100" y1="0" x2="0" y2="100" class="dash" />
+              </svg>
+              <div id="hanzi-target" class="hanzi-target"></div>
+            </div>
+          </div>
+          <div id="words" class="words"></div>
+          <div class="actions">
+            <button id="replay-btn" class="sub-btn" type="button">再看一遍笔顺</button>
+            <button id="read-btn" class="sub-btn" type="button">再读一遍</button>
+          </div>
+        </section>
+      </main>
+
+      <div id="settings" class="overlay" hidden>
+        <div class="panel">
+          <h2>设置</h2>
+          <p class="panel-note">填一个密钥就行，认字和听说话共用。</p>
+          <label class="field">密钥
+            <input id="cfg-key" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" />
+          </label>
+          <details class="advanced">
+            <summary>高级设置（一般不用改）</summary>
+            <label class="field">接口地址
+              <input id="cfg-url" type="text" spellcheck="false" />
+            </label>
+            <label class="field">认字模型
+              <input id="cfg-chat" type="text" spellcheck="false" />
+            </label>
+            <label class="field">语音模型
+              <input id="cfg-asr" type="text" spellcheck="false" />
+            </label>
+          </details>
+          <p class="panel-note">密钥只存在这台平板上，不会写进程序，也不会上传。</p>
+          <div class="panel-actions">
+            <button id="cfg-cancel" class="sub-btn" type="button">取消</button>
+            <button id="cfg-save" class="primary-btn" type="button">保存</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

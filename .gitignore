@@ -1,0 +1,17 @@
+node_modules/
+dist/
+assets/
+android/app/build/
+android/.gradle/
+android/build/
+android/local.properties
+android/.idea/
+*.iml
+.DS_Store
+.env
+.env.local
+coverage/
+public/
+public-app/
+# 安卓工程由 CI / 本地 cap add android 生成，不提交原生构建产物
+/android/
