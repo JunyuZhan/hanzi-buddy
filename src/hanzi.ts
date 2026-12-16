@@ -11,6 +11,16 @@ export function getPinyin(char: string): string {
   }
 }
 
+/** 给词语注音，带声调、空格分隔，如「高兴」→「gāo xìng」 */
+export function getWordPinyin(word: string): string {
+  try {
+    const result = pinyin(word, { type: 'array', toneType: 'symbol' });
+    return result.join(' ');
+  } catch {
+    return '';
+  }
+}
+
 export interface WriterHandle {
   replay: () => void;
 }

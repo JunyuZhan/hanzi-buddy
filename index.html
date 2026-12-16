@@ -9,40 +9,81 @@
   <body>
     <div id="app">
       <header class="topbar">
-        <h1>这个字怎么写？</h1>
+        <button id="back-btn" class="icon-btn" type="button" hidden>← 返回</button>
+        <h1 id="title">皓盛识字</h1>
         <button id="settings-btn" class="icon-btn" type="button">设置</button>
       </header>
 
       <main>
-        <p id="hint" class="hint">点一下按钮，说出你要写的字<br />比如「社会的会怎么写」</p>
+        <!-- 首页：功能分块 -->
+        <section id="home" class="home">
+          <p class="home-hint">今天想学什么？点一个</p>
+          <div class="cards">
+            <button class="func-card card-char" data-mode="char" type="button">
+              <span class="card-badge">字</span>
+              <span class="card-name">识字</span>
+              <span class="card-desc">问一个字怎么写</span>
+            </button>
+            <button class="func-card card-synonym" data-mode="synonym" type="button">
+              <span class="card-badge">近</span>
+              <span class="card-name">近义词</span>
+              <span class="card-desc">意思相近的词</span>
+            </button>
+            <button class="func-card card-antonym" data-mode="antonym" type="button">
+              <span class="card-badge">反</span>
+              <span class="card-name">反义词</span>
+              <span class="card-desc">意思相反的词</span>
+            </button>
+          </div>
+          <p class="home-foot">点进去以后，按按钮说话就行</p>
+        </section>
 
-        <button id="speak-btn" class="speak-btn" type="button">
-          <svg viewBox="0 0 24 24" class="mic" aria-hidden="true">
-            <path d="M12 15a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v5.5A3.5 3.5 0 0 0 12 15Z" />
-            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-          <span id="speak-label">点我说字</span>
-        </button>
+        <!-- 工作区：按当前功能显示 -->
+        <section id="work" class="work" hidden>
+          <p id="hint" class="hint"></p>
+          <p id="speak-status" class="speak-status" hidden></p>
 
-        <section id="result" class="result" hidden>
-          <div id="pinyin" class="pinyin"></div>
-          <div class="grid-wrap">
-            <div id="grid" class="grid">
-              <svg class="grid-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <rect x="0.4" y="0.4" width="99.2" height="99.2" />
-                <line x1="50" y1="0" x2="50" y2="100" class="dash" />
-                <line x1="0" y1="50" x2="100" y2="50" class="dash" />
-                <line x1="0" y1="0" x2="100" y2="100" class="dash" />
-                <line x1="100" y1="0" x2="0" y2="100" class="dash" />
-              </svg>
-              <div id="hanzi-target" class="hanzi-target"></div>
+          <button id="speak-btn" class="speak-btn" type="button">
+            <svg viewBox="0 0 24 24" class="mic" aria-hidden="true">
+              <path d="M12 15a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v5.5A3.5 3.5 0 0 0 12 15Z" />
+              <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span id="speak-spinner" class="spinner" hidden></span>
+            <span id="speak-label">点我说字</span>
+          </button>
+
+          <!-- 识字结果：米字格描红 -->
+          <section id="result-char" class="result" hidden>
+            <div id="pinyin" class="pinyin"></div>
+            <div class="grid-wrap">
+              <div id="grid" class="grid">
+                <svg class="grid-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <rect x="0.4" y="0.4" width="99.2" height="99.2" />
+                  <line x1="50" y1="0" x2="50" y2="100" class="dash" />
+                  <line x1="0" y1="50" x2="100" y2="50" class="dash" />
+                  <line x1="0" y1="0" x2="100" y2="100" class="dash" />
+                  <line x1="100" y1="0" x2="0" y2="100" class="dash" />
+                </svg>
+                <div id="hanzi-target" class="hanzi-target"></div>
+              </div>
             </div>
-          </div>
-          <div id="words" class="words"></div>
-          <div class="actions">
-            <button id="replay-btn" class="sub-btn" type="button">再看一遍笔顺</button>
-            <button id="read-btn" class="sub-btn" type="button">再读一遍</button>
-          </div>
+            <div id="words" class="words"></div>
+            <div class="actions">
+              <button id="replay-btn" class="sub-btn" type="button">再看一遍笔顺</button>
+              <button id="read-btn" class="sub-btn" type="button">再读一遍</button>
+            </div>
+          </section>
+
+          <!-- 近义词/反义词结果：词语大字卡片 -->
+          <section id="result-relation" class="result relation-result" hidden>
+            <div id="rel-pinyin" class="rel-pinyin"></div>
+            <div id="rel-word" class="rel-word"></div>
+            <div id="rel-label" class="rel-label"></div>
+            <div id="rel-list" class="rel-list"></div>
+            <div class="actions">
+              <button id="rel-read-btn" class="sub-btn" type="button">再读一遍</button>
+            </div>
+          </section>
         </section>
       </main>
 
