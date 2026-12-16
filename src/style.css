@@ -257,3 +257,30 @@ main {
   #app { padding: 12px 14px 20px; }
   .grid { width: min(88vw, 46vh); }
 }
+
+/* 横屏：结果区左右分栏，右侧大米字格，左侧文字与操作，避免底部按钮被裁切 */
+@media (orientation: landscape) {
+  #app { padding: 12px 24px 16px; }
+  main { gap: 8px; padding-top: 4px; }
+  .speak-btn { padding: 12px 36px; }
+
+  .result:not([hidden]) {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "pinyin grid"
+      "words  grid"
+      "act    grid";
+    column-gap: 32px;
+    row-gap: 10px;
+    align-items: center;
+  }
+  .result > .pinyin    { grid-area: pinyin; }
+  .result > .words     { grid-area: words; }
+  .result > .actions   { grid-area: act; align-self: end; }
+  .result > .grid-wrap { grid-area: grid; align-self: center; }
+
+  .grid { width: min(60vh, 48vw); }
+}
